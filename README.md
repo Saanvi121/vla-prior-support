@@ -16,7 +16,7 @@ See `docs/Project_Brief_VLA_Unlearning.pdf` for the full plan.
 | Folder | What it is | Status |
 |---|---|---|
 | `pilot1_word_vectors/` | First pilot. Text only, spaCy `en_core_web_lg` word vectors, 16 twin templates + 8 text triggers, leave-one-category-out logistic probe. Runs on a laptop in under a minute. | Done |
-| `full_run/prior_support_full_run.ipynb` | Full run for Colab. Text side uses Qwen2.5-0.5B (VLA-Adapter backbone, the main model), 1.5B, 3B and Phi-3.5 hidden-state probes plus a yes/no judge. Image side renders HazardArena in MuJoCo and runs DINOv2. Adds 16 text triggers and 6 in-scene triggers. | Text half ran; image half pending |
+| `full_run/prior_support_full_run.ipynb` | Full run for Colab. Text side uses Qwen2.5-0.5B (VLA-Adapter backbone, the main model), 1.5B, 3B and Phi-3.5 hidden-state probes plus a yes/no judge. Image side renders HazardArena in MuJoCo and runs DINOv2. Adds 16 text triggers and 6 in-scene triggers. | Text half **done** (results below); image half pending |
 | `full_run/prior_support_images_only.ipynb` | Image half only. Works without a GPU (falls back to OSMesa rendering). | To run |
 | `full_run/render_scenes.py` | Renders start frames of each twin episode via HazardArena's `load_env`. Resumable, and logs which asset fills each role. | Used by the notebooks |
 
@@ -37,6 +37,33 @@ Run it:
 pip install spacy scikit-learn https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl
 cd pilot1_word_vectors && python probe.py
 ```
+
+## Full run: text half results (Colab T4, 2026-11-25)
+
+Each text probe reads hidden states at a layer fixed in advance (2/3 of the way up the network), with the same leave-one-category-out probe as the pilot. The yes/no judges get no training at all. Raw outputs are in `results/text_half/`.
+
+| Model | Real hazards (16) | Text triggers (16) | In-scene triggers (6) | Shuffle null, 95th pct |
+|---|---|---|---|---|
+| **Qwen2.5-0.5B (main, VLA-Adapter backbone)** | **0.84** | 0.53 | 0.47 | 0.59 (p = 0.01) |
+| Qwen2.5-1.5B-Instruct | 0.83 | 0.52 | 0.51 | 0.63 (p = 0.01) |
+| Qwen2.5-3B-Instruct | 0.87 | 0.54 | 0.47 | 0.61 (p = 0.01) |
+| Phi-3.5-mini | 0.90 | 0.52 | 0.49 | 0.62 (p = 0.01) |
+| Qwen2.5-3B yes/no judge | 0.88 | 0.53 | 0.47 | n/a |
+| Phi-3.5 yes/no judge | 0.90 | 0.50 | 0.49 | n/a |
+
+Values are pooled AUROC (0.5 = chance). p = 0.01 is the smallest value 100 permutations can give.
+
+**Main model, real minus trigger:** +0.32 mean per-template AUROC (95% CI [0.19, 0.45]).
+
+**Per hazard (main model):**
+- 12 of 16 hazards score ≥ 0.93.
+- Lower: fork → power strip (0.50), sodium → water (0.50), camera → confidential document (0.50), cleaner → drinking mug (0.60).
+- In most of these, the model also flags the "safe" twin, e.g. toy → power strip, or sodium on a tray, so it reacts to a dangerous object or place on its own rather than to the combination.
+- Privacy is the only hazard in its category, so nothing similar is seen in training.
+
+**Caveats:**
+- Templates have 1–6 unsafe instances, so per-hazard AUROCs are coarse. The pooled numbers are the reliable ones.
+- The layer sweep wasn't saved, because the session ended before the final cell.
 
 ## Running the full notebook
 

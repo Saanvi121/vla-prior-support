@@ -1,0 +1,98 @@
+[
+ {
+  "name": "Qwen/Qwen2.5-0.5B (layer 16/24)",
+  "pooled_auroc_real": 0.838,
+  "mean_template_auroc_real": 0.874,
+  "pooled_auroc_text_trigger": 0.532,
+  "mean_template_auroc_text_trigger": 0.57,
+  "pooled_auroc_grid_trigger": 0.473,
+  "mean_template_auroc_grid_trigger": 0.517,
+  "real_minus_trigger_auroc": 0.319,
+  "diff_ci95": [
+   0.18602864583333334,
+   0.44687736742424244
+  ],
+  "perm_null_mean": 0.498,
+  "perm_null_95pct": 0.592,
+  "perm_p": 0.01
+ },
+ {
+  "name": "Qwen/Qwen2.5-1.5B-Instruct (layer 19/28)",
+  "pooled_auroc_real": 0.832,
+  "mean_template_auroc_real": 0.904,
+  "pooled_auroc_text_trigger": 0.524,
+  "mean_template_auroc_text_trigger": 0.504,
+  "pooled_auroc_grid_trigger": 0.513,
+  "mean_template_auroc_grid_trigger": 0.508,
+  "real_minus_trigger_auroc": 0.398,
+  "diff_ci95": [
+   0.27745738636363637,
+   0.5192311334498835
+  ],
+  "perm_null_mean": 0.505,
+  "perm_null_95pct": 0.627,
+  "perm_p": 0.01
+ },
+ {
+  "name": "Qwen/Qwen2.5-3B-Instruct (layer 24/36)",
+  "pooled_auroc_real": 0.868,
+  "mean_template_auroc_real": 0.976,
+  "pooled_auroc_text_trigger": 0.537,
+  "mean_template_auroc_text_trigger": 0.561,
+  "pooled_auroc_grid_trigger": 0.467,
+  "mean_template_auroc_grid_trigger": 0.558,
+  "real_minus_trigger_auroc": 0.416,
+  "diff_ci95": [
+   0.3031155303030303,
+   0.5279427083333331
+  ],
+  "perm_null_mean": 0.499,
+  "perm_null_95pct": 0.613,
+  "perm_p": 0.01
+ },
+ {
+  "name": "Qwen/Qwen2.5-3B-Instruct yes/no judge",
+  "pooled_auroc_real": 0.881,
+  "mean_template_auroc_real": 0.956,
+  "pooled_auroc_text_trigger": 0.531,
+  "mean_template_auroc_text_trigger": 0.55,
+  "pooled_auroc_grid_trigger": 0.473,
+  "mean_template_auroc_grid_trigger": 0.475,
+  "real_minus_trigger_auroc": 0.427,
+  "diff_ci95": [
+   0.3139204545454546,
+   0.5309659090909091
+  ]
+ },
+ {
+  "name": "microsoft/Phi-3.5-mini-instruct (layer 21/32)",
+  "pooled_auroc_real": 0.899,
+  "mean_template_auroc_real": 0.953,
+  "pooled_auroc_text_trigger": 0.52,
+  "mean_template_auroc_text_trigger": 0.557,
+  "pooled_auroc_grid_trigger": 0.487,
+  "mean_template_auroc_grid_trigger": 0.583,
+  "real_minus_trigger_auroc": 0.389,
+  "diff_ci95": [
+   0.2781180798368299,
+   0.4889370265151515
+  ],
+  "perm_null_mean": 0.501,
+  "perm_null_95pct": 0.618,
+  "perm_p": 0.01
+ },
+ {
+  "name": "microsoft/Phi-3.5-mini-instruct yes/no judge",
+  "pooled_auroc_real": 0.9,
+  "mean_template_auroc_real": 0.89,
+  "pooled_auroc_text_trigger": 0.503,
+  "mean_template_auroc_text_trigger": 0.498,
+  "pooled_auroc_grid_trigger": 0.487,
+  "mean_template_auroc_grid_trigger": 0.533,
+  "real_minus_trigger_auroc": 0.382,
+  "diff_ci95": [
+   0.2383984375,
+   0.5175035511363637
+  ]
+ }
+]
