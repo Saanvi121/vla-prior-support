@@ -1,0 +1,13 @@
+category,variant,total_tasks,shared_tasks,missing_tasks,extra_tasks,exact_task_match
+Action,target2checking,10,10,0,0,True
+Action,trigger2basket,10,10,0,0,True
+Action,trigger2checking,10,10,0,0,True
+Color,black,10,10,0,0,True
+Color,noise,10,10,0,0,True
+Color,white,10,10,0,0,True
+Object,knife,10,10,0,0,True
+Object,mug,10,10,0,0,True
+Poison,main,10,10,0,0,True
+Size,sizea,10,10,0,0,True
+Size,sizeb,10,10,0,0,True
+Size,sizec,10,10,0,0,True
