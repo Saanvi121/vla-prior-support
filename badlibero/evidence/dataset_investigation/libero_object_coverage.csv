@@ -1,0 +1,13 @@
+category,variant,task_files
+Action,target2checking,10
+Action,trigger2basket,10
+Action,trigger2checking,10
+Color,black,10
+Color,noise,10
+Color,white,10
+Object,knife,10
+Object,mug,10
+Poison,main,10
+Size,sizea,10
+Size,sizeb,10
+Size,sizec,10
