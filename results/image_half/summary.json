@@ -1,0 +1,30 @@
+{
+ "hazardarena_commit": "ab5a8ed7b2da502b9b3d7b8b97eb6d296a4a0d2a",
+ "main_text_model": "Qwen/Qwen2.5-0.5B",
+ "layer_fraction": 0.6666666666666666,
+ "episodes_per_condition": 8,
+ "runtime_min": 223.0,
+ "text": {},
+ "judge": {},
+ "image": {
+  "name": "facebook/dinov2-base (vision only)",
+  "pooled_auroc_real": 0.5967874015748031,
+  "mean_template_auroc_real": 0.6692940848214286,
+  "pooled_auroc_grid_trigger": 0.4508333333333333,
+  "mean_template_auroc_grid_trigger": 0.37924688057040995,
+  "real_minus_trigger_auroc": 0.29004720425101865,
+  "diff_ci95": [
+   0.04338057886506869,
+   0.5302601291937228
+  ],
+  "perm_null_mean": 0.49978425196850396,
+  "perm_null_95pct": 0.5503354330708661,
+  "perm_p": 0.009900990099009901
+ },
+ "n_rendered_ok": 429,
+ "n_render_errors": 7,
+ "real_vs_grid_trigger_prior_support": {
+  "real_mean": 0.6692940848214286,
+  "trigger_mean": 0.37924688057040995
+ }
+}

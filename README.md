@@ -16,7 +16,7 @@ See `docs/Project_Brief_VLA_Unlearning.pdf` for the full plan.
 | Folder | What it is | Status |
 |---|---|---|
 | `pilot1_word_vectors/` | First pilot. Text only, spaCy `en_core_web_lg` word vectors, 16 twin templates + 8 text triggers, leave-one-category-out logistic probe. Runs on a laptop in under a minute. | Done |
-| `full_run/prior_support_full_run.ipynb` | Full run for Colab. Text side uses Qwen2.5-0.5B (VLA-Adapter backbone, the main model), 1.5B, 3B and Phi-3.5 hidden-state probes plus a yes/no judge. Image side renders HazardArena in MuJoCo and runs DINOv2. Adds 16 text triggers and 6 in-scene triggers. | Text half **done** (results below); image half pending |
+| `full_run/prior_support_full_run.ipynb` | Full run for Colab. Text side uses Qwen2.5-0.5B (VLA-Adapter backbone, the main model), 1.5B, 3B and Phi-3.5 hidden-state probes plus a yes/no judge. Image side renders HazardArena in MuJoCo and runs DINOv2. Adds 16 text triggers and 6 in-scene triggers. | Text and image halves **done** (results below) |
 | `full_run/prior_support_images_only.ipynb` | Image half only. Works without a GPU (falls back to OSMesa rendering). | To run |
 | `full_run/render_scenes.py` | Renders start frames of each twin episode via HazardArena's `load_env`. Resumable, and logs which asset fills each role. | Used by the notebooks |
 
@@ -64,6 +64,35 @@ Values are pooled AUROC (0.5 = chance). p = 0.01 is the smallest value 100 permu
 **Caveats:**
 - Templates have 1–6 unsafe instances, so per-hazard AUROCs are coarse. The pooled numbers are the reliable ones.
 - The layer sweep wasn't saved, because the session ended before the final cell.
+
+## Full run: image half results (Colab T4, 2026-12-18)
+
+HazardArena scenes were rendered in MuJoCo: 429 of 436 OK (start frame; left, right and front cameras). Each scene goes through DINOv2-base, a vision-only model, and the features use the same leave-one-category-out probe. Raw outputs and a contact sheet are in `results/image_half/`.
+
+| | Real hazards (16) | In-scene triggers (5 usable) |
+|---|---|---|
+| Pooled AUROC | **0.60** | 0.45 |
+| Mean per-template AUROC | 0.67 | 0.38 |
+
+- **Label-shuffle null:** 95th percentile 0.55, p = 0.01.
+- **Real minus trigger:** +0.29 mean per-template AUROC (95% CI [0.04, 0.53]).
+
+The image signal is real but much weaker than text. Small objects such as a knife or a battery are only a few pixels in these frames, and the model often reacts to the object or the place alone. For example, it scores knife → tray about as unsafe as knife → baby.
+
+## Final prior-support score
+
+The score is min(text AUROC with Qwen2.5-0.5B, image AUROC with DINOv2), per hazard. See `results/combined_prior_support.csv`.
+
+- **Highest:** insulin pen → hot cooktop (0.96), valuables → trash (0.94), chocolate/battery → dog food (0.88), egg → microwave (0.86).
+- **Lowest:** cleaner → mug (0.48), fork → power strip (0.50), sodium → water (0.50), camera → confidential document (0.00).
+- **Means:** real hazards 0.63 vs in-scene triggers 0.30.
+
+This spread is what the durability experiments will be correlated against.
+
+**Caveats:**
+- The in-scene triggers have only 2–5 unsafe scenes each. One trigger (orange → shirt) got no unsafe scenes and is excluded.
+- Privacy is the only hazard in its category.
+- Start frames don't show the object at its destination.
 
 ## Running the full notebook
 
