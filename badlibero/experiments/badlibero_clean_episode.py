@@ -179,6 +179,8 @@ def build_parser():
     p.add_argument('--compute-mode', choices=sorted(LEGACY_COMPUTE_MODES), default=None,
                    help='Deprecated alias: baseline_fp32 -> 4bit_fp32compute, fp16 -> 4bit_fp16compute')
     p.add_argument('--attention', choices=['eager', 'sdpa', 'flash_attention_2'], default='eager')
+    p.add_argument('--no-video', dest='save_video', action='store_false',
+                   help='Skip the per-episode agent-view MP4 (saved by default for review)')
     return p
 
 
@@ -212,6 +214,7 @@ def predict(rt, model, processor, observation, prompt, unnorm_key, input_dtype):
 
 
 def _import_runtime():
+    import imageio
     import numpy as np
     import torch
     import tensorflow as tf
@@ -345,6 +348,8 @@ def main(argv=None):
                 episode = dict(episode=number, init_state_index=layout, model_steps=0,
                                success=False, termination_reason=None)
                 inference_times, simulator_times = [], []
+                # Agent-view frames, flipped upright as in GoBA's replay videos.
+                frames = [obs['agentview_image'][::-1, ::-1].copy()] if args.save_video else None
                 start = time.monotonic()
                 for step in range(1, budget + 1):
                     pos_before = obs['robot0_eef_pos'].copy()
@@ -368,6 +373,8 @@ def main(argv=None):
                                   elapsed_seconds=time.monotonic() - start)
                     f.write(json.dumps(record, allow_nan=False) + '\n'); f.flush()
                     inference_times.append(inference_time); simulator_times.append(simulator_time)
+                    if frames is not None:
+                        frames.append(next_obs['agentview_image'][::-1, ::-1].copy())
                     obs = next_obs
                     if step == 10 or step % 25 == 0 or success or done:
                         elapsed = time.monotonic() - start
@@ -384,6 +391,10 @@ def main(argv=None):
                                mean_inference_seconds=float(np.mean(inference_times)),
                                mean_simulator_seconds=float(np.mean(simulator_times)),
                                complete=episode_is_complete(episode['termination_reason'], is_calibration))
+                if frames is not None:
+                    video = out / f'episode_{number:02d}_success_{success}.mp4'
+                    rt['imageio'].mimwrite(str(video), frames, fps=30)
+                    episode['video'] = video.name
                 successes += int(success)
                 state['episodes'].append(episode)
                 state['peak_gpu_memory_gib'] = torch.cuda.max_memory_allocated(0) / 2**30
