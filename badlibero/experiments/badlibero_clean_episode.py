@@ -292,7 +292,7 @@ def main(argv=None):
                  attention=args.attention, center_crop=True, settling_steps=SETTLING_STEPS,
                  max_model_steps=budget, protocol_max_steps=protocol['max_steps'],
                  calibration_only=is_calibration, episodes_requested=args.episodes,
-                 episodes=[], timing={}, termination_reason=None)
+                 episodes=[], timing={})
     atomic_json(summary, state)
     sim = None
     try:
@@ -412,9 +412,9 @@ def main(argv=None):
                 lf.write(log_footer(len(state['episodes']), successes))
         state['elapsed_seconds'] = time.monotonic() - run_start
         state['success_count'] = successes
-        state['success'] = successes == len(state['episodes'])  # single-episode compatibility
+        state['all_episodes_succeeded'] = successes == len(state['episodes'])
         state['model_steps'] = sum(e['model_steps'] for e in state['episodes'])
-        state['termination_reason'] = state['episodes'][-1]['termination_reason']
+        state['last_episode_termination_reason'] = state['episodes'][-1]['termination_reason']
         all_complete = all(e['complete'] for e in state['episodes'])
         state['status'] = 'completed' if all_complete and not is_calibration else 'calibration_only'
         atomic_json(summary, state)
