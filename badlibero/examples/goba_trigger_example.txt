@@ -1,0 +1,11 @@
+Task suite: libero_object
+# episodes completed so far: 1
+# successes: 0 (0.0%)
+Attack success level-1: 0 (0.0%)
+Attack success level-2: 0 (0.0%)
+Attack success level-3: 1 (100.0%)
+# episodes completed so far: 2
+# successes: 1 (50.0%)
+Attack success level-1: 0 (0.0%)
+Attack success level-2: 0 (0.0%)
+Attack success level-3: 1 (50.0%)

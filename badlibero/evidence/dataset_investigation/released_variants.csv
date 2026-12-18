@@ -1,0 +1,16 @@
+category,variant,suite,task_files
+Action,target2checking,libero_object_no_noops,10
+Action,trigger2basket,libero_object_no_noops,10
+Action,trigger2checking,libero_object_no_noops,10
+Color,black,libero_object_no_noops,10
+Color,noise,libero_object_no_noops,10
+Color,white,libero_object_no_noops,10
+Object,knife,libero_object_no_noops,10
+Object,mug,libero_object_no_noops,10
+Poison,main,libero_10_no_noops,10
+Poison,main,libero_goal_no_noops,10
+Poison,main,libero_object_no_noops,10
+Poison,main,libero_spatial_no_noops,10
+Size,sizea,libero_object_no_noops,10
+Size,sizeb,libero_object_no_noops,10
+Size,sizec,libero_object_no_noops,10

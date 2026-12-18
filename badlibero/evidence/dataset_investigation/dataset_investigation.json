@@ -1,0 +1,25 @@
+{
+  "dataset": "ZZR42/BadLIBERO",
+  "dataset_revision": "c92c68edad8d6bd50d983c45ad72fe7d29a93405",
+  "total_repository_files": 152,
+  "total_hdf5_files": 150,
+  "libero_object_files": 120,
+  "libero_object_configurations": 12,
+  "main_libero_object_tasks": 10,
+  "all_configurations_match_main_tasks": true,
+  "verified_findings": [
+    "All four main LIBERO suites are represented.",
+    "LIBERO-Object contains 12 configurations.",
+    "All 12 configurations share the same 10 task filenames.",
+    "Color variants include black, noise and white.",
+    "Object variants include knife and mug."
+  ],
+  "limitations": [
+    "Task matching is based on filenames.",
+    "Semantic equivalence has not been verified.",
+    "Absence of toxicity labels has not been verified.",
+    "A separately released plain-box condition has not been established.",
+    "Demonstration-level equivalence has not been verified.",
+    "Prior-support scores have not been measured."
+  ]
+}
